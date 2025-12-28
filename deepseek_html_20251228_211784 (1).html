@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科目三灯光考试模拟</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background-color: #1a5fb4;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            padding: 25px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        
+        .exam-area {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        h2 {
+            font-size: 22px;
+            color: #1a5fb4;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .exam-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .progress-box {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .progress-text {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #1a5fb4;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: #4caf50;
+            width: 8%;
+            transition: width 0.5s ease;
+        }
+        
+        .current-instruction-box {
+            background-color: #2d3748;
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .instruction-text {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .instruction-detail {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .timer-box {
+            background-color: #fff3cd;
+            border: 1px solid #ffecb5;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .timer-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #856404;
+        }
+        
+        .timer-number {
+            font-size: 32px;
+            color: #f44336;
+            margin-top: 5px;
+        }
+        
+        .light-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        
+        .light-btn {
+            padding: 18px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 150px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .light-btn i {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .near-light {
+            background-color: #4caf50;
+            color: white;
+        }
+        
+        .far-light {
+            background-color: #ff9800;
+            color: white;
+        }
+        
+        .position-light {
+            background-color: #2196f3;
+            color: white;
+        }
+        
+        .hazard-light {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .alternate-btn {
+            background-color: #9c27b0;
+            color: white;
+        }
+        
+        .light-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .light-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .light-btn.active {
+            box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.8), 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .light-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .exam-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .exam-btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .start-btn {
+            background-color: #1a5fb4;
+            color: white;
+        }
+        
+        .reset-btn {
+            background-color: #757575;
+            color: white;
+        }
+        
+        .exam-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .exam-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .result-box {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 20px;
+            display: none;
+        }
+        
+        .correct {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #4caf50;
+        }
+        
+        .wrong {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 2px solid #f44336;
+        }
+        
+        .car-display {
+            background-color: #111;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .car-title {
+            color: #aaa;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .car-lights {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .light-indicator {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .light-indicator.active {
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.9);
+        }
+        
+        .near-indicator {
+            background-color: #4caf50;
+        }
+        
+        .far-indicator {
+            background-color: #ff9800;
+        }
+        
+        .position-indicator {
+            background-color: #2196f3;
+        }
+        
+        .hazard-indicator {
+            background-color: #f44336;
+        }
+        
+        .instructions-section {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .instructions-list {
+            list-style-type: none;
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .instructions-list::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .instructions-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        
+        .instructions-list::-webkit-scrollbar-thumb {
+            background: #b0b0b0;
+            border-radius: 4px;
+        }
+        
+        .instructions-list li {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background-color: white;
+            border-radius: 8px;
+            border-left: 5px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+        
+        .instructions-list li.completed {
+            background-color: #e8f5e9;
+            border-left-color: #4caf50;
+        }
+        
+        .instructions-list li.current {
+            background-color: #e3f2fd;
+            border-left-color: #1a5fb4;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .instruction-item-text {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .instruction-item-answer {
+            font-size: 14px;
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+            background-color: #f9f9f9;
+        }
+        
+        .instructions-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .instructions-toggle {
+            background-color: #e0e0e0;
+            border: none;
+            border-radius: 4px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .instructions-content {
+            transition: all 0.3s ease;
+        }
+        
+        .instructions-content.collapsed {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .light-btn {
+                min-width: 130px;
+                padding: 15px 20px;
+            }
+            
+            .instruction-text {
+                font-size: 20px;
+            }
+            
+            .timer-number {
+                font-size: 28px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .light-controls {
+                gap: 10px;
+            }
+            
+            .light-btn {
+                min-width: 100px;
+                padding: 12px 15px;
+                font-size: 16px;
+            }
+            
+            .instruction-text {
+                font-size: 18px;
+            }
+            
+            .light-btn i {
+                font-size: 24px;
+            }
+        }
+        
+        .pulse {
+            animation: pulse 0.5s ease-in-out;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .beep {
+            animation: beep 0.5s ease-in-out;
+        }
+        
+        @keyframes beep {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .voice-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            background-color: #f0f7ff;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .voice-btn {
+            padding: 10px 20px;
+            background-color: #2196f3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .voice-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .voice-status {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .voice-on {
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .voice-off {
+            color: #f44336;
+            font-weight: bold;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>科目三灯光考试模拟</h1>
+            <div class="subtitle">请在语音播报"滴"声结束后5秒内完成操作</div>
+        </header>
+        
+        <div class="main-content">
+            <div class="exam-area">
+                <h2><i class="fas fa-car"></i> 灯光考试模拟</h2>
+                
+                <div class="voice-controls">
+                    <button class="voice-btn" id="toggle-voice-btn">
+                        <i class="fas fa-volume-up"></i>
+                        <span id="voice-btn-text">开启语音播报</span>
+                    </button>
+                    <div class="voice-status">
+                        语音状态: <span id="voice-status-text" class="voice-off">已关闭</span>
+                    </div>
+                </div>
+                
+                <div class="exam-info">
+                    <div class="progress-box">
+                        <div class="progress-text">考试进度: <span id="current-question">1</span>/14</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-box">
+                        <div class="progress-text">当前状态: <span id="exam-status">等待开始</span></div>
+                        <div class="progress-text">正确率: <span id="accuracy-rate">0%</span></div>
+                    </div>
+                </div>
+                
+                <div class="current-instruction-box" id="current-instruction-box">
+                    <div class="instruction-text" id="instruction-text">请点击"开始考试"按钮</div>
+                    <div class="instruction-detail" id="instruction-detail">准备开始模拟夜间灯光考试</div>
+                </div>
+                
+                <div class="timer-box">
+                    <div class="timer-text">操作剩余时间:</div>
+                    <div class="timer-number" id="timer-number">5</div>
+                </div>
+                
+                <div class="car-display">
+                    <div class="car-title">车辆灯光状态</div>
+                    <div class="car-lights">
+                        <div class="light-indicator near-indicator" id="near-indicator">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="light-indicator far-indicator" id="far-indicator">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <div class="light-indicator position-indicator" id="position-indicator">
+                            <i class="fas fa-circle"></i>
+                        </div>
+                        <div class="light-indicator hazard-indicator" id="hazard-indicator">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="light-controls">
+                    <button class="light-btn near-light" id="near-btn" onclick="handleLightClick('near')">
+                        <i class="fas fa-lightbulb"></i>
+                        近光灯
+                    </button>
+                    
+                    <button class="light-btn far-light" id="far-btn" onclick="handleLightClick('far')">
+                        <i class="fas fa-sun"></i>
+                        远光灯
+                    </button>
+                    
+                    <button class="light-btn position-light" id="position-btn" onclick="handleLightClick('position')">
+                        <i class="fas fa-circle"></i>
+                        示廓灯
+                    </button>
+                    
+                    <button class="light-btn hazard-light" id="hazard-btn" onclick="handleLightClick('hazard')">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        双闪灯
+                    </button>
+                    
+                    <button class="light-btn alternate-btn" id="alternate-btn" onclick="handleLightClick('alternate')">
+                        <i class="fas fa-exchange-alt"></i>
+                        远近光交替
+                    </button>
+                </div>
+                
+                <div class="result-box" id="result-box">
+                    结果显示区域
+                </div>
+                
+                <div class="exam-controls">
+                    <button class="exam-btn start-btn" id="start-btn">
+                        <i class="fas fa-play"></i> 开始考试
+                    </button>
+                    
+                    <button class="exam-btn reset-btn" id="reset-btn">
+                        <i class="fas fa-redo"></i> 重新开始
+                    </button>
+                </div>
+            </div>
+            
+            <div class="instructions-section">
+                <div class="instructions-title">
+                    <h2><i class="fas fa-list-ol"></i> 考试指令列表</h2>
+                    <button class="instructions-toggle" id="instructions-toggle">展开</button>
+                </div>
+                <div class="instructions-content" id="instructions-content">
+                    <ul class="instructions-list" id="instructions-list">
+                        <!-- 指令列表将通过JavaScript动态生成 -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>模拟科目三灯光考试程序 - 请根据语音指令在5秒内完成相应灯光操作</p>
+            <p>注意：远近光交替操作需要连续切换两次灯光</p>
+        </div>
+    </div>
+
+    <script>
+        // 考试指令数据
+        const instructions = [
+            { id: 0, text: "请开启前照灯（顺时针转动开关）", answer: "近光灯", lights: ["near"] },
+            { id: 1, text: "夜间通过急弯", answer: "远近光灯交替", lights: ["alternate"] },
+            { id: 2, text: "夜间通过坡路", answer: "远近光灯交替", lights: ["alternate"] },
+            { id: 3, text: "夜间通过拱桥", answer: "远近光灯交替", lights: ["alternate"] },
+            { id: 4, text: "夜间通过人行横道", answer: "远近光灯交替", lights: ["alternate"] },
+            { id: 5, text: "夜间超越前方来车", answer: "远近光灯交替", lights: ["alternate"] },
+            { id: 6, text: "夜间通过没有交通信号灯的路口", answer: "远近光灯交替", lights: ["alternate"] },
+            { id: 7, text: "夜间通过有交通信号灯控制的路口", answer: "近光灯", lights: ["near"] },
+            { id: 8, text: "夜间同方向近距离跟车行驶", answer: "近光灯", lights: ["near"] },
+            { id: 9, text: "夜间与机动车会车", answer: "近光灯", lights: ["near"] },
+            { id: 10, text: "夜间在有路灯的道路上行驶", answer: "近光灯", lights: ["near"] },
+            { id: 11, text: "夜间在照明良好的道路上行驶", answer: "近光灯", lights: ["near"] },
+            { id: 12, text: "夜间在没有路灯、照明不良条件下行驶", answer: "远光灯", lights: ["far"] },
+            { id: 13, text: "路边临时停车", answer: "示廓灯+双闪", lights: ["position", "hazard"] }
+        ];
+
+        // 状态变量
+        let currentInstructionIndex = 0;
+        let examStarted = false;
+        let examCompleted = false;
+        let timerActive = false;
+        let timeLeft = 5;
+        let timerInterval = null;
+        let currentLights = {
+            near: false,
+            far: false,
+            position: false,
+            hazard: false
+        };
+        let alternatePerformed = false;
+        let correctAnswers = 0;
+        let totalAnswers = 0;
+        let voiceEnabled = true; // 语音播报默认开启
+        let speechSynthesis = window.speechSynthesis;
+
+        // DOM元素
+        const startBtn = document.getElementById('start-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const nearBtn = document.getElementById('near-btn');
+        const farBtn = document.getElementById('far-btn');
+        const positionBtn = document.getElementById('position-btn');
+        const hazardBtn = document.getElementById('hazard-btn');
+        const alternateBtn = document.getElementById('alternate-btn');
+        const instructionsList = document.getElementById('instructions-list');
+        const instructionText = document.getElementById('instruction-text');
+        const instructionDetail = document.getElementById('instruction-detail');
+        const timerNumber = document.getElementById('timer-number');
+        const resultBox = document.getElementById('result-box');
+        const currentQuestion = document.getElementById('current-question');
+        const examStatus = document.getElementById('exam-status');
+        const accuracyRate = document.getElementById('accuracy-rate');
+        const progressFill = document.getElementById('progress-fill');
+        const currentInstructionBox = document.getElementById('current-instruction-box');
+        const instructionsToggle = document.getElementById('instructions-toggle');
+        const instructionsContent = document.getElementById('instructions-content');
+        const toggleVoiceBtn = document.getElementById('toggle-voice-btn');
+        const voiceBtnText = document.getElementById('voice-btn-text');
+        const voiceStatusText = document.getElementById('voice-status-text');
+        
+        // 灯光指示器
+        const nearIndicator = document.getElementById('near-indicator');
+        const farIndicator = document.getElementById('far-indicator');
+        const positionIndicator = document.getElementById('position-indicator');
+        const hazardIndicator = document.getElementById('hazard-indicator');
+
+        // 初始化指令列表
+        function initializeInstructionsList() {
+            instructionsList.innerHTML = '';
+            instructions.forEach((instruction, index) => {
+                const li = document.createElement('li');
+                li.dataset.index = index;
+                li.innerHTML = `
+                    <div class="instruction-item-text">${instruction.text}</div>
+                    <div class="instruction-item-answer">正确操作: ${instruction.answer}</div>
+                `;
+                
+                instructionsList.appendChild(li);
+            });
+            
+            // 更新第一个指令为当前状态
+            updateInstructionListItem(0);
+        }
+
+        // 更新指令列表项状态
+        function updateInstructionListItem(index) {
+            const items = document.querySelectorAll('#instructions-list li');
+            items.forEach((item, i) => {
+                item.classList.remove('completed', 'current');
+                
+                if (i < index) {
+                    item.classList.add('completed');
+                } else if (i === index) {
+                    item.classList.add('current');
+                }
+            });
+        }
+
+        // 更新当前指令显示
+        function updateCurrentInstruction() {
+            const currentInstruction = instructions[currentInstructionIndex];
+            instructionText.textContent = currentInstruction.text;
+            instructionDetail.textContent = `请在5秒内完成正确操作`;
+            
+            // 更新进度
+            currentQuestion.textContent = currentInstructionIndex + 1;
+            const progressPercentage = ((currentInstructionIndex + 1) / instructions.length) * 100;
+            progressFill.style.width = `${progressPercentage}%`;
+            
+            // 更新指令列表
+            updateInstructionListItem(currentInstructionIndex);
+            
+            // 重置交替操作标志
+            alternatePerformed = false;
+            
+            // 语音播报当前指令
+            if (voiceEnabled && examStarted) {
+                speakInstruction(currentInstruction.text);
+            }
+        }
+
+        // 语音播报指令
+        function speakInstruction(text) {
+            if (!speechSynthesis) return;
+            
+            // 停止之前的语音
+            speechSynthesis.cancel();
+            
+            // 创建新的语音
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'zh-CN';
+            utterance.rate = 0.9; // 稍微慢一点，更清晰
+            
+            // 播放语音
+            speechSynthesis.speak(utterance);
+        }
+
+        // 重置灯光状态
+        function resetLights() {
+            currentLights = {
+                near: false,
+                far: false,
+                position: false,
+                hazard: false
+            };
+            
+            updateLightButtons();
+            updateLightIndicators();
+        }
+
+        // 更新灯光按钮状态
+        function updateLightButtons() {
+            nearBtn.classList.toggle('active', currentLights.near);
+            farBtn.classList.toggle('active', currentLights.far);
+            positionBtn.classList.toggle('active', currentLights.position);
+            hazardBtn.classList.toggle('active', currentLights.hazard);
+            
+            // 修复：确保按钮在考试中可用
+            const buttons = [nearBtn, farBtn, positionBtn, hazardBtn, alternateBtn];
+            buttons.forEach(btn => {
+                // 只有在考试开始且计时器激活时，按钮才可用
+                btn.disabled = !examStarted || !timerActive || examCompleted;
+            });
+        }
+
+        // 更新灯光指示器
+        function updateLightIndicators() {
+            nearIndicator.classList.toggle('active', currentLights.near);
+            farIndicator.classList.toggle('active', currentLights.far);
+            positionIndicator.classList.toggle('active', currentLights.position);
+            hazardIndicator.classList.toggle('active', currentLights.hazard);
+        }
+
+        // 处理灯光按钮点击
+        function handleLightClick(lightType) {
+            if (!examStarted || examCompleted || !timerActive) return;
+            
+            switch(lightType) {
+                case 'near':
+                    // 近光灯和远光灯互斥
+                    if (currentLights.far) {
+                        currentLights.far = false;
+                    }
+                    currentLights.near = !currentLights.near;
+                    break;
+                    
+                case 'far':
+                    // 远光灯只能在近光灯基础上打开
+                    if (!currentLights.near) {
+                        currentLights.near = true;
+                    }
+                    currentLights.far = !currentLights.far;
+                    break;
+                    
+                case 'position':
+                    currentLights.position = !currentLights.position;
+                    break;
+                    
+                case 'hazard':
+                    currentLights.hazard = !currentLights.hazard;
+                    break;
+                    
+                case 'alternate':
+                    // 模拟远近光交替效果
+                    alternatePerformed = true;
+                    
+                    // 视觉反馈
+                    farIndicator.classList.add('active');
+                    setTimeout(() => {
+                        farIndicator.classList.remove('active');
+                        setTimeout(() => {
+                            farIndicator.classList.add('active');
+                            setTimeout(() => {
+                                farIndicator.classList.remove('active');
+                            }, 200);
+                        }, 200);
+                    }, 200);
+                    break;
+            }
+            
+            updateLightButtons();
+            updateLightIndicators();
+            
+            // 自动检查答案（如果操作正确自动跳转）
+            autoCheckAnswer();
+        }
+
+        // 开始计时器
+        function startTimer() {
+            if (timerActive) return;
+            
+            timerActive = true;
+            timeLeft = 5;
+            timerNumber.textContent = timeLeft;
+            timerNumber.classList.add('pulse');
+            timerNumber.style.color = '#f44336';
+            
+            // 更新按钮状态
+            updateLightButtons();
+            
+            // 播放模拟"滴"声
+            playBeepSound();
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerNumber.textContent = timeLeft;
+                
+                // 最后3秒变红色
+                if (timeLeft <= 3) {
+                    timerNumber.style.color = '#f44336';
+                }
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerActive = false;
+                    timerNumber.style.color = '#f44336';
+                    
+                    // 时间到，自动检查答案
+                    checkAnswer();
+                }
+            }, 1000);
+        }
+
+        // 停止计时器
+        function stopTimer() {
+            clearInterval(timerInterval);
+            timerActive = false;
+            timerNumber.style.color = '#f44336';
+            
+            // 更新按钮状态
+            updateLightButtons();
+        }
+
+        // 检查答案
+        function checkAnswer() {
+            const currentInstruction = instructions[currentInstructionIndex];
+            const requiredLights = currentInstruction.lights;
+            
+            // 检查是否完成远近光交替
+            if (requiredLights.includes('alternate')) {
+                const correct = alternatePerformed;
+                showResult(correct);
+                return;
+            }
+            
+            // 检查其他灯光组合
+            let correct = true;
+            
+            // 检查需要的灯光是否都打开了
+            requiredLights.forEach(light => {
+                if (!currentLights[light]) {
+                    correct = false;
+                }
+            });
+            
+            // 检查是否有多余的灯光打开了（除了示廓灯+双闪组合）
+            if (correct && currentInstruction.id !== 13) {
+                Object.keys(currentLights).forEach(light => {
+                    if (!requiredLights.includes(light) && currentLights[light]) {
+                        correct = false;
+                    }
+                });
+            }
+            
+            showResult(correct);
+        }
+
+        // 显示结果
+        function showResult(correct) {
+            resultBox.style.display = 'block';
+            
+            if (correct) {
+                resultBox.textContent = "✓ 操作正确！";
+                resultBox.className = "result-box correct";
+                
+                // 更新正确率
+                correctAnswers++;
+                totalAnswers++;
+                updateAccuracy();
+                
+                // 语音播报正确提示
+                if (voiceEnabled) {
+                    speakInstruction("操作正确");
+                }
+                
+                // 如果是最后一条指令，显示考试完成
+                if (currentInstructionIndex === instructions.length - 1) {
+                    examCompleted = true;
+                    examStatus.textContent = "考试完成";
+                    resultBox.textContent = "✓ 恭喜！模拟夜间考试完成，请关闭所有灯光，请起步继续完成考试。";
+                    
+                    // 语音播报考试完成
+                    if (voiceEnabled) {
+                        speakInstruction("模拟夜间考试完成，请关闭所有灯光，请起步继续完成考试");
+                    }
+                    
+                    // 禁用所有灯光按钮
+                    const buttons = [nearBtn, farBtn, positionBtn, hazardBtn, alternateBtn];
+                    buttons.forEach(btn => {
+                        btn.disabled = true;
+                    });
+                    
+                    // 3秒后重置考试
+                    setTimeout(() => {
+                        resetExam();
+                    }, 3000);
+                } else {
+                    // 正确回答，1秒后自动跳转到下一题
+                    setTimeout(() => {
+                        nextInstruction();
+                    }, 1000);
+                }
+            } else {
+                resultBox.textContent = "✗ 操作错误！正确操作是：" + instructions[currentInstructionIndex].answer;
+                resultBox.className = "result-box wrong";
+                
+                // 更新正确率
+                totalAnswers++;
+                updateAccuracy();
+                
+                // 语音播报错误提示
+                if (voiceEnabled) {
+                    speakInstruction("操作错误，正确操作是" + instructions[currentInstructionIndex].answer);
+                }
+                
+                // 错误回答，3秒后重新显示当前题目
+                setTimeout(() => {
+                    resetLights();
+                    resultBox.style.display = 'none';
+                    timerNumber.style.color = '#f44336';
+                    startTimer();
+                }, 3000);
+            }
+        }
+
+        // 更新正确率
+        function updateAccuracy() {
+            const rate = totalAnswers > 0 ? Math.round((correctAnswers / totalAnswers) * 100) : 0;
+            accuracyRate.textContent = `${rate}%`;
+        }
+
+        // 下一道指令
+        function nextInstruction() {
+            if (currentInstructionIndex < instructions.length - 1) {
+                currentInstructionIndex++;
+                updateCurrentInstruction();
+                resetLights();
+                updateLightIndicators();
+                
+                // 隐藏结果
+                resultBox.style.display = 'none';
+                
+                // 重置并启动计时器
+                stopTimer();
+                timerNumber.style.color = '#f44336';
+                startTimer();
+                
+                // 更新状态
+                examStatus.textContent = "考试中";
+            }
+        }
+
+        // 自动检查答案（用于操作后立即检查）
+        function autoCheckAnswer() {
+            const currentInstruction = instructions[currentInstructionIndex];
+            const requiredLights = currentInstruction.lights;
+            
+            // 检查是否完成远近光交替
+            if (requiredLights.includes('alternate')) {
+                if (alternatePerformed) {
+                    setTimeout(() => {
+                        showResult(true);
+                    }, 500);
+                }
+                return;
+            }
+            
+            // 检查其他灯光组合
+            let correct = true;
+            
+            // 检查需要的灯光是否都打开了
+            requiredLights.forEach(light => {
+                if (!currentLights[light]) {
+                    correct = false;
+                }
+            });
+            
+            // 检查是否有多余的灯光打开了（除了示廓灯+双闪组合）
+            if (correct && currentInstruction.id !== 13) {
+                Object.keys(currentLights).forEach(light => {
+                    if (!requiredLights.includes(light) && currentLights[light]) {
+                        correct = false;
+                    }
+                });
+            }
+            
+            if (correct) {
+                setTimeout(() => {
+                    showResult(true);
+                }, 500);
+            }
+        }
+
+        // 开始考试
+        startBtn.addEventListener('click', () => {
+            if (examStarted) return;
+            
+            examStarted = true;
+            examCompleted = false;
+            currentInstructionIndex = 0;
+            startBtn.disabled = true;
+            resetBtn.disabled = false;
+            
+            // 重置统计数据
+            correctAnswers = 0;
+            totalAnswers = 0;
+            updateAccuracy();
+            
+            resetLights();
+            updateCurrentInstruction();
+            startTimer();
+            
+            // 更新状态
+            examStatus.textContent = "考试中";
+            
+            // 语音播报开始考试
+            if (voiceEnabled) {
+                speakInstruction("下面将进行模拟夜间灯光的考试，请在语音播报滴声结束后5秒完成操作");
+            }
+        });
+
+        // 重置考试
+        resetBtn.addEventListener('click', () => {
+            resetExam();
+        });
+
+        // 重置考试函数
+        function resetExam() {
+            examStarted = false;
+            examCompleted = false;
+            currentInstructionIndex = 0;
+            stopTimer();
+            resetLights();
+            updateCurrentInstruction();
+            
+            startBtn.disabled = false;
+            resetBtn.disabled = false;
+            
+            // 重置计时器显示
+            timerNumber.textContent = "5";
+            timerNumber.style.color = '#f44336';
+            
+            // 隐藏结果
+            resultBox.style.display = 'none';
+            
+            // 更新状态
+            examStatus.textContent = "等待开始";
+            instructionText.textContent = "请点击\"开始考试\"按钮";
+            instructionDetail.textContent = "准备开始模拟夜间灯光考试";
+            
+            // 停止语音
+            if (speechSynthesis) {
+                speechSynthesis.cancel();
+            }
+        }
+
+        // 模拟"滴"声
+        function playBeepSound() {
+            try {
+                // 添加视觉反馈
+                currentInstructionBox.classList.add('beep');
+                setTimeout(() => {
+                    currentInstructionBox.classList.remove('beep');
+                }, 500);
+                
+                // 尝试播放音频
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                console.log("音频播放失败，使用视觉反馈替代");
+            }
+        }
+
+        // 切换语音播报
+        function toggleVoice() {
+            voiceEnabled = !voiceEnabled;
+            
+            if (voiceEnabled) {
+                voiceBtnText.textContent = "关闭语音播报";
+                voiceStatusText.textContent = "已开启";
+                voiceStatusText.className = "voice-on";
+                toggleVoiceBtn.innerHTML = '<i class="fas fa-volume-up"></i> 关闭语音播报';
+            } else {
+                voiceBtnText.textContent = "开启语音播报";
+                voiceStatusText.textContent = "已关闭";
+                voiceStatusText.className = "voice-off";
+                toggleVoiceBtn.innerHTML = '<i class="fas fa-volume-mute"></i> 开启语音播报';
+                
+                // 停止当前语音
+                if (speechSynthesis) {
+                    speechSynthesis.cancel();
+                }
+            }
+        }
+
+        // 切换指令列表显示
+        instructionsToggle.addEventListener('click', () => {
+            if (instructionsContent.classList.contains('collapsed')) {
+                instructionsContent.classList.remove('collapsed');
+                instructionsToggle.textContent = "收起";
+            } else {
+                instructionsContent.classList.add('collapsed');
+                instructionsToggle.textContent = "展开";
+            }
+        });
+
+        // 绑定语音切换按钮
+        toggleVoiceBtn.addEventListener('click', toggleVoice);
+
+        // 初始化
+        function init() {
+            initializeInstructionsList();
+            updateCurrentInstruction();
+            updateLightIndicators();
+            resetBtn.disabled = true;
+            
+            // 检查浏览器是否支持语音合成
+            if (!speechSynthesis) {
+                voiceEnabled = false;
+                toggleVoiceBtn.disabled = true;
+                voiceBtnText.textContent = "浏览器不支持语音";
+                voiceStatusText.textContent = "不支持";
+                voiceStatusText.className = "voice-off";
+            }
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
